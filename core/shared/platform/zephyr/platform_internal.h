@@ -72,6 +72,8 @@
 #endif
 #endif
 
+#include <zephyr/fs/fs_interface.h>
+
 #ifdef signbit /* probably since Zephyr v3.5.0 a new picolib is included */
 #define BH_HAS_SIGNBIT 1
 #endif

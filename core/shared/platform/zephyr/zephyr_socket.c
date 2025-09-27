@@ -170,7 +170,7 @@ os_socket_getbooloption(bh_socket_t socket, int level, int optname,
 {
     assert(is_enabled);
 
-    int optval;
+    int optval = 0;
     socklen_t optval_size = sizeof(optval);
 
     if (zsock_setsockopt(socket->fd, level, optname, &optval, optval_size)
@@ -281,7 +281,7 @@ os_socket_accept(bh_socket_t server_sock, bh_socket_t *sock, void *addr,
         return BHT_ERROR;
     }
 
-    (*sock)->fd = zsock_accept(server_sock->fd, addr, addrlen);
+    (*sock)->fd = zsock_accept(server_sock->fd, addr, (socklen_t *)addrlen);
 
     if ((*sock)->fd < 0) {
         BH_FREE(*sock);
@@ -592,7 +592,7 @@ os_socket_get_keep_alive(bh_socket_t socket, bool *is_enabled)
 int
 os_socket_set_send_timeout(bh_socket_t socket, uint64 timeout_us)
 {
-    struct timeval tv;
+    struct timeval tv = { 0 };
     tv.tv_sec = timeout_us / 1000000UL;
     tv.tv_usec = timeout_us % 1000000UL;
 
@@ -606,7 +606,7 @@ os_socket_set_send_timeout(bh_socket_t socket, uint64 timeout_us)
 int
 os_socket_get_send_timeout(bh_socket_t socket, uint64 *timeout_us)
 {
-    struct timeval tv;
+    struct timeval tv = { 0 };
     socklen_t tv_len = sizeof(tv);
 
     if (zsock_setsockopt(socket->fd, SOL_SOCKET, SO_SNDTIMEO, &tv, tv_len)
@@ -621,7 +621,7 @@ os_socket_get_send_timeout(bh_socket_t socket, uint64 *timeout_us)
 int
 os_socket_set_recv_timeout(bh_socket_t socket, uint64 timeout_us)
 {
-    struct timeval tv;
+    struct timeval tv = { 0 };
     tv.tv_sec = timeout_us / 1000000UL;
     tv.tv_usec = timeout_us % 1000000UL;
 
@@ -636,7 +636,7 @@ os_socket_set_recv_timeout(bh_socket_t socket, uint64 timeout_us)
 int
 os_socket_get_recv_timeout(bh_socket_t socket, uint64 *timeout_us)
 {
-    struct timeval tv;
+    struct timeval tv = {0};
     socklen_t tv_len = sizeof(tv);
 
     if (zsock_setsockopt(socket->fd, SOL_SOCKET, SO_RCVTIMEO, &tv, tv_len)
@@ -756,7 +756,7 @@ int
 os_socket_get_tcp_keep_idle(bh_socket_t socket, uint32_t *time_s)
 {
     assert(time_s);
-    int time_s_int;
+    int time_s_int = 0;
     socklen_t time_s_len = sizeof(time_s_int);
 
 #ifdef TCP_KEEPIDLE

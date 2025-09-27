@@ -6,6 +6,7 @@
 #include "platform_api_vmcore.h"
 #include "platform_api_extension.h"
 #include "libc_errno.h"
+#include "bh_platform.h"
 
 #include <string.h>
 #include <stdlib.h>
@@ -13,7 +14,6 @@
 #include <zephyr/fs/fs.h>
 #include <zephyr/fs/fs_interface.h>
 #include <zephyr/fs/fs_sys.h>
-#include <zephyr/fs/littlefs.h>
 
 /* Notes:
  * This is the implementation of a POSIX-like file system interface for Zephyr.
